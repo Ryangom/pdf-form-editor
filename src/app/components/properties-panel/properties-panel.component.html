@@ -1,0 +1,79 @@
+<aside class="props-panel">
+  <div class="panel-header">
+    <span class="panel-title">PROPERTIES</span>
+    <span class="field-type" *ngIf="field">{{ field.type }}</span>
+  </div>
+
+  <div class="no-selection" *ngIf="!field">
+    <div class="no-sel-icon">◈</div>
+    <p>Select a field to edit its properties</p>
+  </div>
+
+  <div class="props-content" *ngIf="field">
+
+    <div class="prop-group">
+      <label class="prop-label">Label</label>
+      <input class="prop-input" [value]="field.label" (input)="update('label', getVal($event))" />
+    </div>
+
+    <div class="prop-group" *ngIf="field.type === 'text' || field.type === 'textarea' || field.type === 'number' || field.type === 'date'">
+      <label class="prop-label">Placeholder</label>
+      <input class="prop-input" [value]="field.placeholder || ''" (input)="update('placeholder', getVal($event))" />
+    </div>
+
+    <div class="prop-group prop-row" *ngIf="field.type !== 'checkbox'">
+      <label class="prop-label">Required</label>
+      <label class="toggle">
+        <input type="checkbox" [checked]="field.required" (change)="update('required', getChecked($event))" />
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+      </label>
+    </div>
+
+    <div class="prop-group" *ngIf="field.type === 'radio'">
+      <label class="prop-label">Options (one per line)</label>
+      <textarea class="prop-input prop-textarea" [(ngModel)]="optionsText" rows="4"></textarea>
+    </div>
+
+    <div class="section-divider">Typography</div>
+    <div class="prop-row-double">
+      <div class="prop-group">
+        <label class="prop-label">Font size</label>
+        <input class="prop-input" type="number" min="8" max="48" [value]="field.fontSize || 14"
+          (input)="update('fontSize', +getVal($event))" />
+      </div>
+      <div class="prop-group">
+        <label class="prop-label">Text color</label>
+        <div class="color-input-wrap">
+          <input type="color" [value]="field.fontColor || '#1a1a1a'" (input)="update('fontColor', getVal($event))" />
+          <span>{{ field.fontColor || '#1a1a1a' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider">Position & Size</div>
+    <div class="prop-row-double">
+      <div class="prop-group">
+        <label class="prop-label">X</label>
+        <input class="prop-input" type="number" [value]="field.x | number:'1.0-0'" (change)="updateX(getVal($event))" />
+      </div>
+      <div class="prop-group">
+        <label class="prop-label">Y</label>
+        <input class="prop-input" type="number" [value]="field.y | number:'1.0-0'" (change)="updateY(getVal($event))" />
+      </div>
+    </div>
+    <div class="prop-row-double">
+      <div class="prop-group">
+        <label class="prop-label">Width</label>
+        <input class="prop-input" type="number" [value]="field.width | number:'1.0-0'" (change)="updateW(getVal($event))" />
+      </div>
+      <div class="prop-group">
+        <label class="prop-label">Height</label>
+        <input class="prop-input" type="number" [value]="field.height | number:'1.0-0'" (change)="updateH(getVal($event))" />
+      </div>
+    </div>
+
+    <button class="delete-btn" (click)="svc.deleteField(field.id)">
+      Delete Field
+    </button>
+  </div>
+</aside>

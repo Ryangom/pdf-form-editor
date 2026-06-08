@@ -1,0 +1,76 @@
+<div
+  class="field-wrapper"
+  [class.selected]="isSelected"
+  [style]="style"
+  (mousedown)="onMouseDown($event)"
+  (click)="select($event)">
+
+  <ng-container *ngIf="field.type === 'text' || field.type === 'number' || field.type === 'date'">
+    <span class="field-label">{{ field.label }}<sup *ngIf="field.required" class="req">*</sup></span>
+    <input
+      [type]="field.type"
+      [placeholder]="field.placeholder || ''"
+      [value]="field.value || ''"
+      (input)="onValueChange(getInputVal($event))"
+      [style.fontSize.px]="(field.fontSize || 14) * zoom"
+      class="field-input"
+      (click)="$event.stopPropagation()" />
+  </ng-container>
+
+  <ng-container *ngIf="field.type === 'textarea'">
+    <span class="field-label">{{ field.label }}<sup *ngIf="field.required" class="req">*</sup></span>
+    <textarea
+      [placeholder]="field.placeholder || ''"
+      [value]="field.value || ''"
+      (input)="onValueChange(getInputVal($event))"
+      [style.fontSize.px]="(field.fontSize || 13) * zoom"
+      class="field-input field-textarea"
+      (click)="$event.stopPropagation()"></textarea>
+  </ng-container>
+
+  <ng-container *ngIf="field.type === 'checkbox'">
+    <label class="field-checkbox-wrap" (click)="$event.stopPropagation()">
+      <input type="checkbox" [checked]="field.checked" (change)="onCheckChange($event)" />
+      <span class="checkbox-custom"></span>
+      <span class="checkbox-label" [style.fontSize.px]="(field.fontSize || 13) * zoom">{{ field.label }}</span>
+    </label>
+  </ng-container>
+
+  <ng-container *ngIf="field.type === 'radio'">
+    <span class="field-label">{{ field.label }}</span>
+    <div class="radio-group" (click)="$event.stopPropagation()">
+      <label *ngFor="let opt of field.options" class="radio-option">
+        <input type="radio" [name]="field.id" [value]="opt" [checked]="field.value === opt"
+          (change)="onValueChange(opt)" />
+        <span class="radio-custom"></span>
+        <span [style.fontSize.px]="(field.fontSize || 13) * zoom">{{ opt }}</span>
+      </label>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="field.type === 'signature'">
+    <span class="field-label">{{ field.label }}<sup *ngIf="field.required" class="req">*</sup></span>
+    <div class="field-signature" (click)="clickSignature($event)">
+      <img *ngIf="field.signatureData" [src]="field.signatureData" class="sig-preview" />
+      <span *ngIf="!field.signatureData" class="sig-placeholder">
+        <span class="sig-icon">✍</span> Click to sign
+      </span>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="field.type === 'image'">
+    <div class="field-image" (click)="clickImage($event)">
+      <img *ngIf="field.imageData" [src]="field.imageData" class="img-preview" />
+      <span *ngIf="!field.imageData" class="img-placeholder">
+        <span>🖼</span> Click to add image
+      </span>
+    </div>
+  </ng-container>
+
+  <div class="field-controls" *ngIf="isSelected">
+    <button class="ctrl-btn delete" (click)="deleteField($event)" title="Delete">✕</button>
+    <span class="field-type-badge">{{ field.type }}</span>
+  </div>
+
+  <div class="resize-handle" *ngIf="isSelected" (mousedown)="onResizeMouseDown($event)"></div>
+</div>

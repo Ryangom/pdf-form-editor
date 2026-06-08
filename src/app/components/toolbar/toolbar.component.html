@@ -1,0 +1,58 @@
+<header class="toolbar">
+  <div class="toolbar__brand">
+    <span class="brand-mark">FF</span>
+    <input class="doc-name" [(ngModel)]="docName" placeholder="Document name" />
+  </div>
+
+  <div class="toolbar__tools">
+    <span class="tools-label">ADD FIELD</span>
+    <div class="tool-group">
+      <button
+        *ngFor="let tool of tools"
+        class="tool-btn"
+        [class.active]="pendingTool === tool.type"
+        (click)="selectTool(tool.type)"
+        [title]="tool.label">
+        <span class="tool-icon">{{ tool.icon }}</span>
+        <span class="tool-label">{{ tool.label }}</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="toolbar__pages">
+    <span class="tools-label">PAGES</span>
+    <div class="page-tabs">
+      <button
+        *ngFor="let p of pages; let i = index"
+        class="page-tab"
+        [class.active]="currentPage === i"
+        (click)="setPage(i)">
+        {{ i + 1 }}
+      </button>
+      <button class="page-tab add-page" (click)="addPage()" title="Add page">+</button>
+    </div>
+  </div>
+
+  <div class="toolbar__zoom">
+    <button class="zoom-btn" (click)="zoomOut()">−</button>
+    <span class="zoom-val" (click)="zoomReset()" title="Reset zoom">{{ zoom }}%</span>
+    <button class="zoom-btn" (click)="zoomIn()">+</button>
+  </div>
+
+  <div class="toolbar__actions">
+    <input #pdfInput type="file" accept=".pdf" hidden (change)="onPdfSelected($event)" />
+    <button class="action-btn import" (click)="triggerPdfImport()" [disabled]="isImporting">
+      <span *ngIf="!isImporting">📂 Import PDF</span>
+      <span *ngIf="isImporting">⏳ Loading...</span>
+    </button>
+    <button class="action-btn new" (click)="newDocument()">✦ New</button>
+    <button class="action-btn export" (click)="exportPdf()" [disabled]="isExporting">
+      <span *ngIf="!isExporting">⬇ Export PDF</span>
+      <span *ngIf="isExporting">⏳ Exporting...</span>
+    </button>
+  </div>
+</header>
+
+<div class="pending-tool-hint" *ngIf="pendingTool">
+  <span>Click on canvas to place <strong>{{ pendingTool }}</strong> field — or press <kbd>Esc</kbd> to cancel</span>
+</div>

@@ -1,0 +1,47 @@
+<div class="canvas-scroll">
+  <div class="canvas-area">
+    <div
+      class="page-canvas"
+      [style.width.px]="canvasWidth"
+      [style.height.px]="canvasHeight"
+      (click)="onCanvasClick($event)">
+
+      <!-- PDF background -->
+      <img
+        *ngIf="page?.backgroundImage"
+        [src]="page.backgroundImage"
+        class="page-bg"
+        draggable="false" />
+
+      <!-- White background if no PDF -->
+      <div *ngIf="!page?.backgroundImage" class="page-blank"></div>
+
+      <!-- Field overlays -->
+      <app-field-overlay
+        *ngFor="let field of fields"
+        [field]="field"
+        [zoom]="zoom"
+        (openSignature)="openSignature($event)"
+        (openImagePicker)="openImagePicker($event)">
+      </app-field-overlay>
+    </div>
+
+    <!-- Page info badge -->
+    <div class="page-info">
+      Page {{ svc.currentPage() + 1 }} / {{ svc.document().pages.length }}
+      &nbsp;·&nbsp;
+      {{ fields.length }} field{{ fields.length !== 1 ? 's' : '' }}
+    </div>
+  </div>
+</div>
+
+<!-- Hidden image input -->
+<input #imageInput type="file" accept="image/*" hidden (change)="onImageSelected($event)" />
+
+<!-- Signature modal -->
+<app-signature-modal
+  *ngIf="showSignatureModal"
+  [field]="activeSignatureField"
+  (saved)="onSignatureSaved($event)"
+  (cancelled)="onSignatureCancelled()">
+</app-signature-modal>

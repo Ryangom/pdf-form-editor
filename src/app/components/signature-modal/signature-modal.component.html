@@ -1,0 +1,33 @@
+<div class="modal-backdrop" (click)="onBackdropClick($event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>✍ Draw Signature</h2>
+      <button class="close-btn" (click)="cancel()">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <canvas #sigCanvas class="sig-canvas"></canvas>
+      <div class="sig-line"></div>
+      <span class="sig-hint">Draw your signature above</span>
+    </div>
+
+    <div class="modal-footer">
+      <div class="pen-colors">
+        <span class="pen-label">Color:</span>
+        <button
+          *ngFor="let c of ['#1a1a2e','#2563eb','#16a34a','#dc2626','#7c3aed']"
+          class="color-dot"
+          [style.background]="c"
+          [class.active]="penColor === c"
+          (click)="setPenColor(c)">
+        </button>
+      </div>
+
+      <div class="footer-actions">
+        <button class="btn-secondary" (click)="clear()">Clear</button>
+        <button class="btn-secondary" (click)="cancel()">Cancel</button>
+        <button class="btn-primary" [disabled]="isEmpty" (click)="save()">Save Signature</button>
+      </div>
+    </div>
+  </div>
+</div>
